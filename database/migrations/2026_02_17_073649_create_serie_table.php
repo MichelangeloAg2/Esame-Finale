@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('serie', function (Blueprint $table) {
+            $table->engine = 'InnoDB';
+
+            $table->id();
+            $table->string('titolo');
+            $table->text('descrizione')->nullable();
+            $table->year('anno_inizio')->nullable();
+            $table->year('anno_fine')->nullable();
+            $table->integer('stagioni')->nullable();
+            $table->string('regista')->nullable();
+            $table->string('interpreti')->nullable();
+            $table->string('locandina')->nullable();
+            $table->string('video')->nullable();
+            $table->foreignId('categoria_id')->constrained('categoria')->onDelete('cascade');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('serie');
+    }
+};
